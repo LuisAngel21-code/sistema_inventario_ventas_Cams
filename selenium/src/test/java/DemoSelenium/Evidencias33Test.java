@@ -140,7 +140,7 @@ public class Evidencias33Test extends BaseTest {
         guardar("TC-13");
 
         // TC-14 - datos obligatorios / codigo duplicado
-        escribir("codigo", "CAMA-001");
+        escribir("codigo", "CAM-001");
         new Select(driver.findElement(By.name("categoria"))).selectByVisibleText("Camas");
         escribir("nombre", "Producto Evidencia Duplicado");
         escribir("costo", "100");
