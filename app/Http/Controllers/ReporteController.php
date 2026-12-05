@@ -39,7 +39,7 @@ class ReporteController extends Controller
     }
 
     // HU-11: concentra todos los cálculos que alimentan la vista y las exportaciones.
-    private function datos(Request $request): array
+    public function datos(Request $request): array
     {
         $fechaInicio = $request->get('fecha_inicio', now()->startOfMonth()->toDateString());
         $fechaFin = $request->get('fecha_fin', now()->toDateString());

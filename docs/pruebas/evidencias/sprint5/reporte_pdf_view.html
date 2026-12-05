@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reporte Tienda Cams</title>
+    <style>
+        * { font-family: DejaVu Sans, sans-serif; }
+        body { color: #1e293b; font-size: 11px; }
+        h1 { color: #1e3a5f; font-size: 20px; margin: 0; }
+        h2 { color: #1e3a5f; font-size: 13px; margin: 16px 0 6px; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; }
+        .meta { color: #64748b; font-size: 11px; margin: 4px 0 12px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+        th { background: #1e3a5f; color: #fff; text-align: left; padding: 5px 7px; font-size: 10px; }
+        td { border-bottom: 1px solid #e2e8f0; padding: 4px 7px; }
+        .num { text-align: right; }
+        .kpis { width: 100%; margin-bottom: 8px; }
+        .kpi { display: inline-block; width: 23%; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; margin-right: 1%; }
+        .kpi .t { color: #64748b; font-size: 9px; }
+        .kpi .v { color: #1e3a5f; font-size: 14px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Reporte de ventas e inventario - Tienda Cams</h1>
+    <p class="meta">Periodo: 2026-12-01 a 2026-12-05 </p>
+
+    <div class="kpis">
+        <div class="kpi"><div class="t">Ventas totales</div><div class="v">S/ 210,487.35</div></div>
+        <div class="kpi"><div class="t">Cantidad de ventas</div><div class="v">15</div></div>
+        <div class="kpi"><div class="t">Ticket promedio</div><div class="v">S/ 14,032.49</div></div>
+        <div class="kpi"><div class="t">Stock bajo</div><div class="v">0</div></div>
+    </div>
+
+    <h2>Ventas por dia</h2>
+    <table>
+        <thead><tr><th>Fecha</th><th class="num">Cantidad</th><th class="num">Total</th></tr></thead>
+        <tbody>
+                        <tr><td>01/12/2026</td><td class="num">2</td><td class="num">S/ 36,489.00</td></tr>
+                        <tr><td>02/12/2026</td><td class="num">4</td><td class="num">S/ 36,263.00</td></tr>
+                        <tr><td>03/12/2026</td><td class="num">5</td><td class="num">S/ 68,551.35</td></tr>
+                        <tr><td>04/12/2026</td><td class="num">4</td><td class="num">S/ 69,184.00</td></tr>
+                    </tbody>
+    </table>
+
+    <h2>Ventas por sucursal</h2>
+    <table>
+        <thead><tr><th>Sucursal</th><th class="num">Cantidad</th><th class="num">Total</th></tr></thead>
+        <tbody>
+                        <tr><td>Tienda Central</td><td class="num">7</td><td class="num">S/ 112,588.00</td></tr>
+                        <tr><td>Sucursal Este</td><td class="num">4</td><td class="num">S/ 53,384.35</td></tr>
+                        <tr><td>Sucursal Sur</td><td class="num">3</td><td class="num">S/ 31,765.00</td></tr>
+                        <tr><td>Sucursal Norte</td><td class="num">1</td><td class="num">S/ 12,750.00</td></tr>
+                    </tbody>
+    </table>
+
+    <h2>Top productos</h2>
+    <table>
+        <thead><tr><th>Producto</th><th>Categoria</th><th class="num">Unidades</th><th class="num">Total</th></tr></thead>
+        <tbody>
+                        <tr><td>Ropero 3 Puertas París</td><td>Roperos</td><td class="num">11</td><td class="num">S/ 24,364.00</td></tr>
+                        <tr><td>Cama Queen Boston</td><td>Camas</td><td class="num">5</td><td class="num">S/ 18,310.00</td></tr>
+                        <tr><td>Cama Queen Oslo</td><td>Camas</td><td class="num">5</td><td class="num">S/ 17,875.00</td></tr>
+                        <tr><td>Sofá 3 Cuerpos Milán</td><td>Sofas</td><td class="num">6</td><td class="num">S/ 15,228.00</td></tr>
+                        <tr><td>Comedor 6 Sillas Tokio</td><td>Comedores</td><td class="num">5</td><td class="num">S/ 15,015.00</td></tr>
+                        <tr><td>Comedor 6 Sillas Milán</td><td>Comedores</td><td class="num">5</td><td class="num">S/ 14,888.00</td></tr>
+                        <tr><td>Sofá 3 Cuerpos Tokio</td><td>Sofas</td><td class="num">5</td><td class="num">S/ 12,590.00</td></tr>
+                        <tr><td>Comedor 6 Sillas Roma</td><td>Comedores</td><td class="num">4</td><td class="num">S/ 11,768.00</td></tr>
+                        <tr><td>Base Cama Oslo</td><td>Bases</td><td class="num">9</td><td class="num">S/ 10,773.00</td></tr>
+                        <tr><td>Cabecera Tapizada Tokio</td><td>Cabeceras</td><td class="num">8</td><td class="num">S/ 8,656.00</td></tr>
+                    </tbody>
+    </table>
+
+    <h2>Ventas por vendedor</h2>
+    <table>
+        <thead><tr><th>Vendedor</th><th class="num">Cantidad</th><th class="num">Total</th></tr></thead>
+        <tbody>
+                        <tr><td>carga@cams.com</td><td class="num">4</td><td class="num">S/ 53,551.35</td></tr>
+                        <tr><td>ventas.norte@cams.com</td><td class="num">4</td><td class="num">S/ 42,766.00</td></tr>
+                        <tr><td>ventas.sur@cams.com</td><td class="num">3</td><td class="num">S/ 35,153.00</td></tr>
+                        <tr><td>tienda@cams.com</td><td class="num">1</td><td class="num">S/ 32,057.00</td></tr>
+                        <tr><td>almacen.sur@cams.com</td><td class="num">1</td><td class="num">S/ 17,267.00</td></tr>
+                        <tr><td>ventas.este@cams.com</td><td class="num">1</td><td class="num">S/ 15,546.00</td></tr>
+                        <tr><td>almacen.norte@cams.com</td><td class="num">1</td><td class="num">S/ 14,147.00</td></tr>
+                    </tbody>
+    </table>
+
+    <h2>Stock bajo</h2>
+    <table>
+        <thead><tr><th>Producto</th><th>Categoria</th><th class="num">Stock</th><th class="num">Minimo</th></tr></thead>
+        <tbody>
+                        <tr><td colspan="4">Sin alertas de stock bajo.</td></tr>
+                    </tbody>
+    </table>
+</body>
+</html>

@@ -206,19 +206,19 @@ Casos importados: 33 &middot; Corrida: Ejecución Sprint 1-4 &middot; Reporte ex
 
 <h2 class="salto">6.5. Matriz de trazabilidad</h2>
 
-<p>La matriz conecta cada historia de usuario con sus criterios de aceptación, los casos de prueba y las verificaciones automatizadas que los respaldan. Todas las historias del alcance quedaron cubiertas al menos por una prueba de aceptación y una prueba de navegador o de integración, lo que da una trazabilidad completa de los Sprints 1 al 4.</p>
+<p>La matriz conecta cada historia de usuario con sus criterios de aceptación, los casos de prueba y las verificaciones automatizadas que los respaldan. Todas las historias del alcance quedaron cubiertas al menos por una prueba de aceptación y una prueba de navegador o de integración, lo que da una trazabilidad completa de los Sprints 1 al 5.</p>
 
 <table>
 <tr><th style="width:8%;">HU</th><th style="width:18%;">Historia</th><th style="width:12%;">Casos</th><th style="width:16%;">Unitarias</th><th style="width:16%;">Integración</th><th style="width:14%;">BDD</th><th style="width:10%;">E2E</th><th style="width:8%;">Estado</th></tr><tr><td><b>HU-01</b></td><td>Inicio de sesión</td><td>TC-01 a TC-03</td><td>UsuarioTest, OtpCodeTest</td><td>LoginTest (3), CodigoTemporalTest (4)</td><td>hu01_login.feature (3)</td><td>LoginTest.java (3), CodigoTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-02</b></td><td>Recuperación de contraseña</td><td>TC-04 a TC-06</td><td>RecoveryTokenTest</td><td>RecuperacionTest (3)</td><td>hu02_recuperacion.feature (3)</td><td>RecuperacionTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-03</b></td><td>Código de verificación</td><td>TC-07 a TC-09</td><td>OtpCodeTest</td><td>CodigoTemporalTest (4)</td><td>hu03_codigo.feature (3)</td><td>CodigoTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-13</b></td><td>Gestion de sucursales</td><td>TC-10 a TC-12</td><td>SucursalTest</td><td>SucursalTest (3)</td><td>hu13_sucursales.feature (3)</td><td>SucursalTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-04</b></td><td>Registro de productos</td><td>TC-13 a TC-15</td><td>ProductoTest</td><td>ProductoTest (3)</td><td>hu04_productos.feature (3)</td><td>ProductoTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-05</b></td><td>Actualizacion de stock</td><td>TC-16 a TC-18</td><td>ProductoTest, StockTest</td><td>StockTest (3)</td><td>hu05_stock.feature (3)</td><td>StockTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-06</b></td><td>Consulta de inventario</td><td>TC-19 a TC-21</td><td>-</td><td>InventarioTest (3)</td><td>hu06_inventario.feature (3)</td><td>InventarioTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-07</b></td><td>Movimientos de inventario</td><td>TC-22 a TC-24</td><td>MovimientoTest</td><td>MovimientoTest (3)</td><td>hu07_movimientos.feature (3)</td><td>MovimientoTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-08</b></td><td>Ingreso de mercaderia</td><td>TC-25 a TC-27</td><td>CompraTest, StockTest</td><td>IngresoTest (3)</td><td>hu08_ingreso.feature (3)</td><td>IngresoTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-09</b></td><td>Registro de ventas</td><td>TC-28 a TC-30</td><td>DetalleVentaTest, StockTest</td><td>VentaTest (3)</td><td>hu09_ventas.feature (3)</td><td>VentaTest.java (1)</td><td>Aprobado</td></tr><tr><td><b>HU-10</b></td><td>Historial de ventas</td><td>TC-31 a TC-33</td><td>-</td><td>HistorialTest (3)</td><td>hu10_historial.feature (3)</td><td>HistorialTest.java (1)</td><td>Aprobado</td></tr></table>
 
-<p>La cobertura resultante es de 11 historias de usuario y 33 criterios de aceptación, todos con al menos una prueba automatizada y evidencia de ejecución. Las historias HU-11 y HU-12, correspondientes al Sprint 5, quedaron fuera del alcance de esta entrega y no se incluyeron en la matriz.</p>
+<p>La cobertura resultante es de 13 historias de usuario y 39 criterios de aceptación, todos con al menos una prueba automatizada y evidencia de ejecución. El Sprint 5 incorpora la HU-11 (reportes de ventas e inventario con exportación a PDF y Excel) y la HU-12 (dashboard con indicadores y gráficos), ambas ya incluidas en la matriz y verificadas con pruebas unitarias, de integración, BDD y de navegador.</p>
 
 <table>
 <tr><th>Indicador</th><th>Valor</th></tr>
-<tr><td>Historias cubiertas</td><td>11 de 11 (100%)</td></tr>
-<tr><td>Criterios de aceptación cubiertos</td><td>33 de 33 (100%)</td></tr>
-<tr><td>Casos de prueba registrados</td><td>33</td></tr>
-<tr><td>Verificaciones automatizadas</td><td>102</td></tr>
+<tr><td>Historias cubiertas</td><td>13 de 13 (100%)</td></tr>
+<tr><td>Criterios de aceptación cubiertos</td><td>39 de 39 (100%)</td></tr>
+<tr><td>Casos de prueba registrados</td><td>39</td></tr>
+<tr><td>Verificaciones automatizadas</td><td>115</td></tr>
 <tr><td>Defectos encontrados y cerrados</td><td>2</td></tr>
 <tr><td>Resultado final</td><td>100% de pruebas aprobadas</td></tr>
 </table>
@@ -276,6 +276,17 @@ Casos importados: 33 &middot; Corrida: Ejecución Sprint 1-4 &middot; Reporte ex
 <tr><td>Registro_Defectos.xlsx</td><td>Defectos DEF-01 y DEF-02 con su seguimiento.</td></tr>
 <tr><td>Guia_Testomat.pdf</td><td>Pasos para registrar, ejecutar y exportar en Testomat.</td></tr>
 </table>
+
+<h2 class="salto">Sprint 5. Reportes y dashboard</h2>
+<p>En el Sprint 5 se completaron la HU-11 (reportes de ventas e inventario) y la HU-12 (dashboard). Los reportes permiten filtrar por fecha y sucursal, agrupan las ventas por dia, mes, sucursal, producto, vendedor y tipo de pago, y se exportan a PDF y Excel. El dashboard resume los indicadores del negocio con graficos de barras y lineas en escala de azules.</p>
+<table>
+<tr><th style="width:22%;">Nivel</th><th>Pruebas del Sprint 5</th></tr>
+<tr><td>Unitarias</td><td>ReporteVentaTest (2)</td></tr>
+<tr><td>Integracion</td><td>ReporteTest (5), DashboardTest (4)</td></tr>
+<tr><td>BDD</td><td>hu11_reportes.feature (3), hu12_dashboard.feature (2)</td></tr>
+<tr><td>E2E (Selenium)</td><td>ReporteTest.java (1), DashboardTest.java (1)</td></tr>
+</table>
+<p>Las evidencias del Sprint 5 (pantallas de reportes y dashboard, y exportaciones PDF y Excel) se adjuntan en el documento Evidencias_Sprint5.</p>
 
 </body>
 </html>

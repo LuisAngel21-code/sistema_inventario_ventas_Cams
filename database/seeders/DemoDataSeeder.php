@@ -63,8 +63,10 @@ class DemoDataSeeder extends Seeder
             ['Veladores', 'Velador', 350, 580],
             ['Comedores', 'Comedor', 1900, 2900],
         ];
-        $marcas = ['Cams', 'Rosen', 'Paraiso', 'Dormilux', 'Maderas Peru'];
-        $nombres = ['Clasica', 'Premium', 'Moderna', 'Ortopedica', 'Ejecutiva', 'Nordica', 'Andina', 'Real'];
+        $marcas = ['Cams', 'Rosen', 'Paraiso', 'Dormilux', 'Maderas Perú'];
+        $proveedores = ['Maderas del Sur', 'Importaciones Andinas', 'Distribuidora Pacífico', 'Corporación Lima', 'Muebles Perú'];
+        $nombres = ['Oslo', 'Milán', 'Atenas', 'Roma', 'París', 'Tokio', 'Boston', 'Verona'];
+        $etiquetas = ['Cama Queen', 'Colchón Viscoelástico', 'Base Cama', 'Cabecera Tapizada', 'Ropero 3 Puertas', 'Mesa de Comedor', 'Silla Ejecutiva', 'Sofá 3 Cuerpos', 'Velador Nórdico', 'Comedor 6 Sillas'];
 
         $filasProductos = [];
         $contador = 1;
@@ -73,11 +75,11 @@ class DemoDataSeeder extends Seeder
             $codigo = strtoupper(substr($base, 0, 3)).'-'.str_pad((string) $contador, 3, '0', STR_PAD_LEFT);
             $filasProductos[] = [
                 'codigo' => $codigo,
-                'nombre' => $base.' '.$nombres[$i % count($nombres)],
-                'descripcion' => 'Producto de linea '.$categoria,
+                'nombre' => $etiquetas[$i % count($etiquetas)].' '.$nombres[$i % count($nombres)],
+                'descripcion' => 'Línea '.$categoria.' para el hogar',
                 'categoria' => $categoria,
                 'marca' => $marcas[$i % count($marcas)],
-                'proveedor' => 'Proveedor '.$marcas[$i % count($marcas)],
+                'proveedor' => $proveedores[$i % count($proveedores)],
                 'costo' => $costo + mt_rand(0, 120),
                 'precio_base' => $precio + mt_rand(0, 200),
                 'stock' => 0,
@@ -113,7 +115,7 @@ class DemoDataSeeder extends Seeder
         }
 
         // Movimientos de los ultimos 6 meses.
-        $motivos = ['Compra a proveedor', 'Reposicion', 'Venta', 'Ajuste de inventario', 'Devolucion'];
+        $motivos = ['Compra a proveedor', 'Reposición de stock', 'Venta', 'Ajuste de inventario', 'Devolución de cliente'];
         $filasMovimientos = [];
         for ($i = 0; $i < 600; $i++) {
             $producto = $productos[mt_rand(0, count($productos) - 1)];
@@ -134,8 +136,8 @@ class DemoDataSeeder extends Seeder
         // Ventas de los ultimos 6 meses.
         $tiposPago = ['efectivo', 'tarjeta', 'transferencia', 'yape', 'plin'];
         $comprobantes = ['boleta', 'factura'];
-        $clientes = ['Juan Perez', 'Maria Garcia', 'Carlos Torres', 'Ana Lopez', 'Luis Ramos', 'Sofia Diaz', 'Jorge Medina', 'Lucia Rojas', 'Pedro Silva', 'Elena Vargas'];
-        $vendedores = ['Maria Garcia', 'Carlos Torres', 'Ana Lopez', 'Luis Ramos', 'Sofia Diaz'];
+        $clientes = ['María Fernanda Quispe Huamán', 'Carlos Alberto Ramírez Salazar', 'Ana Lucía Torres Vega', 'Jorge Luis Mendoza Ríos', 'Sofía Alejandra Díaz Paredes', 'Pedro Antonio Silva Castro', 'Lucía Elena Rojas Campos', 'Luis Miguel Ramos Flores', 'Elena Isabel Vargas Núñez', 'Diego Fernando Castro Lozano'];
+        $vendedores = ['María García Paredes', 'Carlos Torres Ríos', 'Ana López Vega', 'Luis Ramos Flores', 'Sofía Díaz Campos'];
 
         for ($i = 0; $i < 500; $i++) {
             $sucursalId = $sucursalIds[mt_rand(0, 3)];
