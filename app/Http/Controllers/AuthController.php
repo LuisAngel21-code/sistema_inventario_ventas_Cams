@@ -22,20 +22,23 @@ class AuthController extends Controller
             $usuario = Usuario::find(session('pending_2fa'));
 
             if ($usuario) {
-                if (empty($usuario->two_factor_secret)) {
+                // HU-03: el QR se muestra solo la primera vez; despues basta con el codigo.
+                $esPrimeraVez = empty($usuario->two_factor_secret);
+
+                if ($esPrimeraVez) {
                     $usuario->two_factor_secret = app(Google2FA::class)->generateSecretKey();
                     $usuario->save();
+
+                    $qrSecret = $usuario->two_factor_secret;
+                    $company = 'Tienda Cams';
+                    $qrUrl = app(Google2FA::class)->getQRCodeUrl($company, $usuario->username, $qrSecret);
+
+                    $renderer = new \BaconQrCode\Renderer\ImageRenderer(
+                        new \BaconQrCode\Renderer\RendererStyle\RendererStyle(200),
+                        new \BaconQrCode\Renderer\Image\SvgImageBackEnd()
+                    );
+                    $qrDataUri = 'data:image/svg+xml;base64,' . base64_encode((new \BaconQrCode\Writer($renderer))->writeString($qrUrl));
                 }
-
-                $qrSecret = $usuario->two_factor_secret;
-                $company = 'Tienda Cams';
-                $qrUrl = app(Google2FA::class)->getQRCodeUrl($company, $usuario->username, $qrSecret);
-
-                $renderer = new \BaconQrCode\Renderer\ImageRenderer(
-                    new \BaconQrCode\Renderer\RendererStyle\RendererStyle(200),
-                    new \BaconQrCode\Renderer\Image\SvgImageBackEnd()
-                );
-                $qrDataUri = 'data:image/svg+xml;base64,' . base64_encode((new \BaconQrCode\Writer($renderer))->writeString($qrUrl));
 
                 $verificar = true;
             }
