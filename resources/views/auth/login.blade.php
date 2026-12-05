@@ -79,7 +79,7 @@
                 </div>
 
                 <div class="row-between">
-                    <label class="remember"><input type="checkbox" name="remember" value="1"> Recordarme</label>
+                    <label class="remember"><input type="checkbox" name="remember" value="1"> Recordarme (confiar en este equipo 30 días)</label>
                     <button type="button" class="link" data-goto="forgot">¿Olvidaste tu contraseña?</button>
                 </div>
 

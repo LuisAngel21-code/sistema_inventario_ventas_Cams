@@ -1,0 +1,12 @@
+id,title,description,preconditions,postconditions,priority,severity,type,behavior,automation,status,is_flaky,layer,steps_actions,steps_result,steps_data,milestone_id,milestone,suite_id,suite_parent_id,suite,suite_without_cases,"Datos de prueba","Resultado esperado","Criterio de aceptacion"
+,,,,,,,,,,,,,,,,,,1,,"ZZ Prueba",1,,,
+1,"Acceso con credenciales correctas","Usuario activo con contrasena y OTP configurado.",,,high,normal,functional,positive,is-automated,actual,no,e2e,"1. Abrir /login.
+2. Ingresar usuario y contrasena.
+3. Enviar el formulario.
+4. Ingresar el codigo de 6 digitos.","Accede al dashboard correspondiente a su rol.","usuario: admin@cams.com | clave: cams2026 | OTP: JBSWY3DPEHPK3PXP",,,1,,"ZZ Prueba",,"usuario: admin@cams.com | clave: cams2026 | OTP: JBSWY3DPEHPK3PXP","Accede al dashboard correspondiente a su rol.","El usuario ingresa al sistema con sus credenciales y un codigo vigente."
+2,"Acceso con credenciales incorrectas","Usuario existente.",,,high,normal,functional,positive,is-automated,actual,no,e2e,"1. Abrir /login.
+2. Ingresar usuario y clave incorrecta.
+3. Enviar.","Mensaje 'Las credenciales ingresadas no son validas' y permanece en /login.","usuario: admin@cams.com | clave: clave-mala",,,1,,"ZZ Prueba",,"usuario: admin@cams.com | clave: clave-mala","Mensaje 'Las credenciales ingresadas no son validas' y permanece en /login.","El sistema rechaza el acceso y avisa que las credenciales no son validas."
+3,"Registrar una venta con stock disponible","Producto con stock suficiente.",,,high,normal,functional,positive,is-automated,actual,no,e2e,"1. Abrir /ventas/nueva.
+2. Elegir producto y cantidad.
+3. Registrar la venta.","La venta se registra y muestra 'Venta registrada'.","sucursal: Sucursal Behat | cantidad: 2",,,1,,"ZZ Prueba",,"sucursal: Sucursal Behat | cantidad: 2","La venta se registra y muestra 'Venta registrada'.","El sistema permite vender si hay stock suficiente."

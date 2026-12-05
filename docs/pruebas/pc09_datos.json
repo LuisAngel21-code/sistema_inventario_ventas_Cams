@@ -1,0 +1,10 @@
+{
+  "proyecto": "Sistema de inventario y ventas - Box Cams",
+  "equipo": "Luis Angel Bocanegra Cortez, Alexander Tomas Iman Giraldo, Jean Jack Lluen Cueto, Rayan Jhoel Nima Cisneros",
+  "herramienta": "Testomat.io (plan gratuito) y plantilla de Excel (Matriz de casos de prueba)",
+  "enlaces": [
+    {"nombre":"Repositorio GitHub","detalle":"https://github.com/LuisAngel21-code/sistema_inventario_ventas_Cams"},
+    {"nombre":"Proyecto en Testomat.io","detalle":"https://app.testomat.io/projects/tienda-cams-inventario-y-ventas-0990a/"},
+    {"nombre":"Plantilla de Excel (matriz de casos)","detalle":"docs/pruebas/Matriz_Casos_Prueba_TiendaCams.xlsx"}
+  ]
+}

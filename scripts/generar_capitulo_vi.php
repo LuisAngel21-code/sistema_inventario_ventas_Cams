@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 $raiz = dirname(__DIR__);
 $contenidoJson = preg_replace('/^\xEF\xBB\xBF/', '', file_get_contents($raiz . '/docs/pruebas/casos.json'));
@@ -12,7 +12,12 @@ function saltos($texto) {
     return nl2br(e($texto));
 }
 
-$imagenes = glob($raiz . '/docs/pruebas/evidencias/selenium/*.png');
+$casosPorId = [];
+foreach ($datos['casos'] as $caso) {
+    $casosPorId[$caso['id']] = $caso;
+}
+
+$imagenes = glob($raiz . '/docs/pruebas/evidencias/TC/TC-*.png');
 sort($imagenes);
 
 $titulosImagen = [
@@ -70,7 +75,7 @@ $unitarias = listarPruebas($raiz . '/tests/Unit/*.php');
 $integracion = listarPruebas($raiz . '/tests/Feature/*/*.php');
 $selenium = listarPruebas($raiz . '/selenium/src/test/java/DemoSelenium/*.java', 'java');
 $selenium = array_values(array_filter($selenium, function ($fila) {
-    return $fila[0] !== 'EvidenciasTest.java';
+    return strpos($fila[0], 'Evidencias') !== 0;
 }));
 
 $behat = [];
@@ -317,7 +322,7 @@ $html .= '</table>
 <p>Durante la ejecucion se presentaron dos situaciones que quedaron documentadas. La primera fue un defecto funcional en el mensaje de stock insuficiente, corregido y registrado como DEF-01. La segunda fue una caida momentanea del servicio de base de datos por acumulacion de conexiones, que se resolvio esperando la recuperacion del servicio y repitiendo la corrida; no afecto el resultado final.</p>
 
 <h3>6.3.4. Evidencias de ejecucion</h3>
-<p>Se adjuntan 28 capturas obtenidas automaticamente durante las pruebas de navegador y los registros de las tres suites. Las capturas se presentan a continuacion y los archivos de registro se detallan en el anexo C.</p>';
+<p>Se adjuntan ' . count($imagenes) . ' capturas obtenidas automaticamente durante las pruebas de navegador y los registros de las tres suites. Las capturas se presentan a continuacion y los archivos de registro se detallan en el anexo C.</p>';
 
 $html .= '<table>';
 
@@ -326,7 +331,8 @@ foreach ($pares as $par) {
     $html .= '<tr>';
     foreach ($par as $imagen) {
         $nombre = pathinfo($imagen, PATHINFO_FILENAME);
-        $titulo = $titulosImagen[$nombre] ?? str_replace('_', ' ', $nombre);
+        $casoImagen = $casosPorId[$nombre] ?? null;
+        $titulo = $casoImagen ? ($nombre . ' - ' . $casoImagen['titulo']) : str_replace('_', ' ', $nombre);
         $ruta = 'file:///' . str_replace('\\', '/', $imagen);
         $html .= '<td class="foto" style="width:50%;"><img src="' . e($ruta) . '" width="310"><br><span class="caption">' . e($titulo) . '</span></td>';
     }

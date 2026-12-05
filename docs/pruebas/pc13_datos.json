@@ -1,0 +1,36 @@
+{
+  "proyecto": "Sistema de inventario y ventas - Box Cams",
+  "equipo": "Luis Angel Bocanegra Cortez, Alexander Tomas Iman Giraldo, Jean Jack Lluen Cueto, Rayan Jhoel Nima Cisneros",
+  "metricas": [
+    ["Cobertura de pruebas", "35/35 casos de la matriz (22 PU + 13 PF); 100%. 11 historias y 33 criterios cubiertos.", "PC_10_Matriz_Maestra_Casos.xlsx"],
+    ["Pruebas aprobadas / ejecutadas", "102/102 automatizadas: 22 unitarias, 34 de integración, 33 escenarios Behat y 13 Selenium.", "Logs de PHPUnit, Behat y Selenium"],
+    ["Defectos por severidad", "2 defectos: 1 Alta y 1 Media; ambos cerrados.", "Registro de defectos"],
+    ["Accesibilidad (WAVE)", "AIM entre 4.9 y 8.3/10; 13 errores y 16 de contraste en /productos; 3 errores en /login.", "Capturas WAVE"],
+    ["Otra métrica pertinente", "JMeter: 120 solicitudes, 0 errores, promedio 1571.89 ms, p95 3185.60 ms, 5.36 req/s.", "Reporte JMeter"]
+  ],
+  "accesibilidad": [
+    ["Lighthouse", "Accesibilidad 100% en /login; sin fallos detectados.", "Se mantiene el diseño actual."],
+    ["WAVE", "En /login 3 errores y 9 alertas; en /dashboard 0 errores y 11 de contraste; en /productos 13 errores y 16 de contraste; en /reports 2 errores y 4 de contraste. AIM 4.9 a 8.3/10.", "Agregar etiquetas a los formularios y subir el contraste de los textos grises; volver a ejecutar WAVE."]
+  ],
+  "jmeter": [
+    ["Prueba de carga login + venta (JMeter Java DSL)", "5 usuarios, 2 iteraciones", "120 solicitudes, 0 errores; promedio 1571.89 ms; p95 3185.60 ms; 5.36 req/s; BUILD SUCCESS."]
+  ],
+  "entregables": [
+    ["Software implementado al 100 %", "https://github.com/LuisAngel21-code/sistema_inventario_ventas_Cams"],
+    ["Repositorio y scripts Selenium", "https://github.com/LuisAngel21-code/sistema_inventario_ventas_Cams/tree/main/selenium"],
+    ["Matriz maestra de casos y defectos", "C:\\Users\\luisa\\PC_10_Matriz_Maestra_Casos.xlsx"],
+    ["Reporte Testomat.io", "https://app.testomat.io/projects/tienda-cams-inventario-y-ventas-0990a/"],
+    ["Métricas y reportes de accesibilidad", "docs/pruebas/accesibilidad y docs/pruebas/evidencias/pc11_pc13 (Lighthouse y WAVE)"],
+    ["Reporte de prueba no funcional", "jmeter/reporte-ventas/index.html"],
+    ["Paper final con evidencia ODS 10", "Incluido en la documentación del proyecto (docs/pruebas)"]
+  ],
+  "conclusion": "En el grupo concluimos que el sistema cumple los criterios de aceptación del alcance: las 35 pruebas de la matriz y las 102 verificaciones automatizadas se aprobaron, y los dos defectos detectados se corrigieron. La accesibilidad se evaluó con Lighthouse, que dio 100% en la pantalla de acceso, y con WAVE, que evidenció oportunidades de mejora: faltan etiquetas en los formularios y hay contrastes bajos, sobre todo en /productos (13 errores y 16 de contraste) y en /dashboard (11 de contraste). El AIM quedó entre 4.9 y 8.3 sobre 10, por lo que la acción prioritaria es corregir etiquetas y contraste y volver a evaluar. La prueba de carga con JMeter mostró 0 errores y permitió conocer el comportamiento del flujo principal. Como pendientes quedan ampliar la cobertura a las historias HU-11 y HU-12 y monitorear el comportamiento de SQL Server en cargas mayores.",
+  "imagenes": {
+    "lighthouse": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\pc11_pc13\\pc13_lighthouse.png",
+    "jmeter": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\pc11_pc13\\pc13_jmeter.png",
+    "wave_login": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\pc11_pc13\\wave_login.png",
+    "wave_dashboard": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\pc11_pc13\\wave_dashboard.png",
+    "wave_productos": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\pc11_pc13\\wave_productos.png",
+    "wave_reports": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\pc11_pc13\\wave_reports.png"
+  }
+}

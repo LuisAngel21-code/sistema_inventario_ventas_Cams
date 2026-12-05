@@ -48,6 +48,8 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:administrador,jefe')->group(function () {
         Route::get('/reportes', [ReporteController::class, 'index'])->name('reportes.index');
+        Route::get('/reportes/pdf', [ReporteController::class, 'pdf'])->name('reportes.pdf');
+        Route::get('/reportes/excel', [ReporteController::class, 'excel'])->name('reportes.excel');
     });
 
     // HU-13: Sucursales - solo Administrador

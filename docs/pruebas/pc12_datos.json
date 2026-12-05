@@ -1,0 +1,22 @@
+{
+  "proyecto": "Sistema de inventario y ventas - Box Cams",
+  "equipo": "Luis Angel Bocanegra Cortez, Alexander Tomas Iman Giraldo, Jean Jack Lluen Cueto, Rayan Jhoel Nima Cisneros",
+  "refactors": [
+    ["VentaController / Producto / vista ventas.create", "Filtro de productos por el stock de la sucursal del usuario y visualización del stock por sucursal.", "Evitar vender productos sin stock en la sucursal y alinear la venta con el inventario."],
+    ["VentaController", "Reemplazo de abort(422) por ValidationException con el mensaje de stock insuficiente.", "Mantener la transacción y volver al formulario con un mensaje claro para el usuario."],
+    ["BaseTest (Selenium)", "Corrección del XPath de esperarTexto a //body//*.", "Evitar falsos timeouts por el <title> y estabilizar las pruebas de navegador."]
+  ],
+  "pruebas": [
+    ["PF-012", "PF", "Selecciona el producto con mayor stock de la sucursal.", "Aprobado"],
+    ["PF-001 / BaseTest", "PF", "Espera los textos dentro del body y mantiene estable el login.", "Aprobado"],
+    ["PU-010", "PU", "Se añadió la prueba de stock igual al mínimo.", "Aprobado"]
+  ],
+  "repo": [
+    ["Repositorio y commit 6337fbb (stock insuficiente)", "https://github.com/LuisAngel21-code/sistema_inventario_ventas_Cams/commit/6337fbb"],
+    ["Commit f52bbe2 (configuración .env)", "https://github.com/LuisAngel21-code/sistema_inventario_ventas_Cams/commit/f52bbe2"]
+  ],
+  "imagenes": {
+    "codigo": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\codigo\\codigo_ventatest.png",
+    "ejecucion": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\codigo\\ejecucion_selenium.png"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "proyecto": "Sistema de inventario y ventas - Box Cams",
+  "equipo": "Luis Angel Bocanegra Cortez, Alexander Tomas Iman Giraldo, Jean Jack Lluen Cueto, Rayan Jhoel Nima Cisneros",
+  "herramienta": "Testomat.io (plan gratuito) y Excel (matriz maestra)",
+  "defectos": [
+    {"id":"DEF-001","caso":"PF-012","descripcion":"La venta mayor al stock mostraba una página de error 422 en vez de un mensaje en el formulario","severidad":"Alta","estado":"Cerrado"},
+    {"id":"DEF-002","caso":"PF-001","descripcion":"El archivo .env.example usaba sesión y caché en base de datos sin crear las tablas","severidad":"Media","estado":"Cerrado"}
+  ],
+  "nota": "La matriz completa (22 PU + 13 PF) se adjunta en el archivo PC_10_Matriz_Maestra_Casos.xlsx.",
+  "imagenes": {
+    "phpunit": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\codigo\\ejecucion_phpunit.png",
+    "selenium": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\codigo\\ejecucion_selenium.png"
+  }
+}

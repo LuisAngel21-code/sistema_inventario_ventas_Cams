@@ -1,0 +1,28 @@
+{
+  "proyecto": "Sistema de inventario y ventas - Box Cams",
+  "equipo": "Luis Angel Bocanegra Cortez, Alexander Tomas Iman Giraldo, Jean Jack Lluen Cueto, Rayan Jhoel Nima Cisneros",
+  "cobertura": [
+    ["Unitarias", "22", "22", "22", "0"],
+    ["Funcionales (Selenium)", "13", "13", "13", "0"],
+    ["Total", "35", "35", "35", "0"]
+  ],
+  "defectos": [
+    ["DEF-001", "PF-012 - Registro de venta", "Alta", "Cerrado (corregido)"],
+    ["DEF-002", "PF-001 - Inicio de sesión", "Media", "Cerrado (corregido)"],
+    ["Sin defectos adicionales", "-", "-", "-"]
+  ],
+  "riesgos": [
+    ["Las historias HU-11 (reportes avanzados) y HU-12 (dashboard) quedaron fuera del alcance de la T3, por lo que su cobertura no está incluida en la matriz.", "Medio", "Planificar el Sprint 5 y agregar sus casos y pruebas."],
+    ["Caídas intermitentes de SQL Server durante las corridas de carga.", "Medio", "Reintentos, espera de recuperación y un entorno con más recursos para producción."],
+    ["Acumulación de datos generados por Behat y Selenium en la base principal.", "Bajo", "Ejecutar el script de limpieza de datos de prueba de forma periódica."]
+  ],
+  "parrafos": {
+    "s1": "En el grupo trabajamos el sistema de inventario y ventas de Box Cams, una aplicación web con cuatro roles, control de stock por sucursal y autenticación de dos factores. La inspección se centró en verificar que las historias y criterios de aceptación del alcance estuvieran respaldados por pruebas ejecutadas y evidencias verificables.",
+    "s2": "Las 22 pruebas unitarias cubren los modelos de producto, stock, usuario, OTP, tokens de recuperación, compras, ventas, movimientos y sucursales. Las 13 pruebas funcionales de Selenium recorren el acceso con OTP, la recuperación de contraseña, las sucursales, los productos, el stock, el inventario, los movimientos, el ingreso, la venta y el historial. Las 35 se ejecutaron y aprobaron, sin fallos. Si sumamos las 34 pruebas de integración y los 33 escenarios de Behat, el total asciende a 102 verificaciones automatizadas.",
+    "s3": "En la ejecución se registraron dos defectos. El primero afectaba la venta cuando la cantidad superaba el stock: el sistema mostraba una página de error 422 en lugar de un mensaje en el formulario; se corrigió con una excepción de validación que revierte la transacción (commit 6337fbb). El segundo impedía levantar el proyecto en otra computadora porque el archivo de ejemplo usaba sesión y caché en base de datos sin crear esas tablas; se cambió a archivos (commit f52bbe2). Ambos quedaron cerrados y verificados con las pruebas.",
+    "s4": "Los riesgos que permanecen son acotados. Las historias HU-11 y HU-12 quedaron fuera del alcance, por lo que su cobertura no forma parte de esta matriz y se planifica para el Sprint 5. La base de datos presentó caídas intermitentes durante las corridas de carga, que se mitigan con reintentos y un entorno con más recursos. Además, las pruebas de Behat y Selenium acumulan datos en la base principal, por lo que se recomienda ejecutar la limpieza periódicamente.",
+    "s5": "La captura adjunta muestra la matriz maestra con los 35 casos (22 unitarias y 13 funcionales), su prioridad, datos, resultado esperado, criterio, resultado obtenido y estado. En ella se observa que todos los casos quedaron aprobados y que cada uno se vincula con su historia y su evidencia, lo que permite rastrear la cobertura de extremo a extremo."
+  },
+  "conclusion": "En el grupo concluimos que el producto tiene un estado de calidad adecuado para el alcance de la T3: las 35 pruebas de la matriz y las 102 verificaciones automatizadas se ejecutaron y aprobaron; los dos defectos encontrados se corrigieron y cerraron. La cobertura alcanza las 11 historias y los 33 criterios de aceptación del alcance. Como pendientes quedan ampliar la cobertura a HU-11 y HU-12, monitorear la estabilidad de SQL Server en cargas mayores y mantener la limpieza de los datos de prueba.",
+  "imagen": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\pc11_pc13\\pc11_matriz.png"
+}

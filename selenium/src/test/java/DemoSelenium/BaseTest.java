@@ -96,6 +96,6 @@ public abstract class BaseTest {
 
     protected void esperarTexto(String texto) {
         espera.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//*[contains(text(),'" + texto + "')]")));
+                By.xpath("//body//*[contains(text(),'" + texto + "')]")));
     }
 }

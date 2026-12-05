@@ -39,6 +39,12 @@ class FeatureContext implements Context
     private string $codigoIngresado = '';
     private string $nuevaClave = '';
     private int $stockAntes = 0;
+    private float $reporteTotal = 0;
+    private int $reporteCantidad = 0;
+    private int $reporteSucursales = 0;
+    private bool $reporteStockBajo = false;
+    private float $dashboardVentasMes = 0;
+    private int $dashboardMeses = 0;
 
     private function sucursalBase(): Sucursal
     {
@@ -641,5 +647,127 @@ class FeatureContext implements Context
     public function ventasDelRango(): void
     {
         Assert::assertTrue($this->registroRechazado, 'La venta no aparece dentro del rango de fechas');
+    }
+
+    // ===================== HU-11 REPORTES =====================
+    #[Given('que existen ventas registradas para el reporte')]
+    public function ventasParaReporte(): void
+    {
+        $this->sucursal = $this->sucursalBase();
+
+        $this->producto = Producto::create([
+            'codigo' => 'BDD-REP-' . uniqid(),
+            'nombre' => 'Cama Reporte',
+            'categoria' => 'Camas',
+            'precio_base' => 1000,
+            'stock' => 2,
+            'stock_minimo' => 5,
+            'activo' => true,
+        ]);
+
+        $this->usuario ??= Usuario::firstOrCreate(
+            ['username' => 'admin.behat@cams.com'],
+            [
+                'password_hash' => bcrypt('cams2026'),
+                'rol' => 'administrador',
+                'sucursal_id' => $this->sucursal->id,
+                'activo' => true,
+            ]
+        );
+
+        foreach (['2026-01-05 10:00:00' => 1500, '2026-01-20 11:00:00' => 2500] as $fecha => $total) {
+            $venta = Venta::create([
+                'fecha' => $fecha,
+                'sucursal_id' => $this->sucursal->id,
+                'usuario_id' => $this->usuario->id,
+                'subtotal' => $total,
+                'descuento' => 0,
+                'total' => $total,
+                'tipo_pago' => 'efectivo',
+                'comprobante_tipo' => 'boleta',
+                'cliente_nombre' => 'Cliente BDD',
+                'vendedor_nombre' => 'Vendedor BDD',
+                'estado' => 'completada',
+            ]);
+
+            DetalleVenta::create([
+                'venta_id' => $venta->id,
+                'producto_id' => $this->producto->id,
+                'cantidad' => 1,
+                'precio_unitario' => $total,
+            ]);
+        }
+    }
+
+    #[When('consulto el reporte de ventas del periodo')]
+    public function consultoReporte(): void
+    {
+        $this->reporteTotal = Venta::filtradasPorRango('2026-01-01', '2026-01-31')->sum('total');
+        $this->reporteCantidad = Venta::filtradasPorRango('2026-01-01', '2026-01-31')->count();
+        $this->reporteSucursales = Venta::filtradasPorRango('2026-01-01', '2026-01-31')
+            ->selectRaw('sucursal_id')->groupBy('sucursal_id')->get()->count();
+        $this->reporteStockBajo = Producto::whereRaw('stock <= stock_minimo')->exists();
+    }
+
+    #[Then('el reporte muestra el total y la cantidad de ventas')]
+    public function reporteConTotales(): void
+    {
+        Assert::assertGreaterThan(0, $this->reporteTotal);
+        Assert::assertGreaterThan(0, $this->reporteCantidad);
+    }
+
+    #[Then('el reporte agrupa las ventas por sucursal')]
+    public function reportePorSucursal(): void
+    {
+        Assert::assertGreaterThan(0, $this->reporteSucursales);
+    }
+
+    #[Then('el reporte lista los productos con stock bajo')]
+    public function reporteStockBajo(): void
+    {
+        Assert::assertTrue($this->reporteStockBajo, 'No se encontraron productos con stock bajo');
+    }
+
+    // ===================== HU-12 DASHBOARD =====================
+    #[Given('que existen ventas del mes para el dashboard')]
+    public function ventasDelMesDashboard(): void
+    {
+        $this->ventasParaReporte();
+
+        Venta::create([
+            'fecha' => now(),
+            'sucursal_id' => $this->sucursal->id,
+            'usuario_id' => $this->usuario->id,
+            'subtotal' => 4000,
+            'descuento' => 0,
+            'total' => 4000,
+            'tipo_pago' => 'tarjeta',
+            'comprobante_tipo' => 'factura',
+            'cliente_nombre' => 'Cliente Dashboard',
+            'vendedor_nombre' => 'Vendedor BDD',
+            'estado' => 'completada',
+        ]);
+    }
+
+    #[When('consulto el dashboard')]
+    public function consultoDashboard(): void
+    {
+        $this->dashboardVentasMes = (float) Venta::whereMonth('fecha', now()->month)->sum('total');
+        $this->dashboardMeses = Venta::selectRaw("FORMAT(fecha, 'yyyy-MM') as mes")
+            ->groupByRaw("FORMAT(fecha, 'yyyy-MM')")
+            ->get()
+            ->count();
+    }
+
+    #[Then('el dashboard muestra las ventas del mes')]
+    public function dashboardConVentas(): void
+    {
+        Assert::assertGreaterThan(0, $this->dashboardVentasMes);
+    }
+
+    #[Then('el dashboard muestra la evolucion mensual')]
+    public function dashboardConEvolucion(): void
+    {
+        Assert::assertGreaterThan(0, $this->dashboardMeses);
     }
 }

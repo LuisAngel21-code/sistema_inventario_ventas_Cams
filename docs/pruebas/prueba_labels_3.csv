@@ -1,0 +1,10 @@
+ID,Title,Status,Folder,Priority,Labels
+,"TC-01 - Acceso con credenciales correctas",automated,"ZZ Prueba",high,"Datos de prueba: usuario: admin@cams.com | clave: cams2026 | OTP: JBSWY3DPEHPK3PXP
+Resultado esperado: Accede al dashboard correspondiente a su rol.
+Criterio de aceptacion: El usuario ingresa al sistema con sus credenciales y un codigo vigente."
+,"TC-02 - Acceso con credenciales incorrectas",automated,"ZZ Prueba",high,"Datos de prueba: usuario: admin@cams.com | clave: clave-mala
+Resultado esperado: Mensaje 'Las credenciales ingresadas no son validas' y permanece en /login.
+Criterio de aceptacion: El sistema rechaza el acceso y avisa que las credenciales no son validas."
+,"TC-28 - Registrar una venta con stock disponible",automated,"ZZ Prueba",high,"Datos de prueba: sucursal: Sucursal Behat | cantidad: 2
+Resultado esperado: La venta se registra y muestra 'Venta registrada'.
+Criterio de aceptacion: El sistema permite vender si hay stock suficiente."

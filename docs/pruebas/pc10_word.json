@@ -1,0 +1,164 @@
+{
+    "casos": [
+        [
+            "PU-001",
+            "Unitaria",
+            "Relación de detalles de compra",
+            "Devuelve la colección de detalles",
+            "Colección devuelta",
+            "Aprobado"
+        ],
+        [
+            "PU-002",
+            "Unitaria",
+            "Cálculo de subtotal de venta",
+            "Subtotal 7000",
+            "7000",
+            "Aprobado"
+        ],
+        [
+            "PU-003",
+            "Unitaria",
+            "Relación detalle-producto",
+            "Devuelve el producto",
+            "Producto devuelto",
+            "Aprobado"
+        ],
+        [
+            "PU-004",
+            "Unitaria",
+            "Tipos de movimiento",
+            "Existen entrada y salida",
+            "Constantes válidas",
+            "Aprobado"
+        ],
+        [
+            "PU-005",
+            "Unitaria",
+            "Relación movimiento-producto",
+            "Devuelve el producto",
+            "Producto devuelto",
+            "Aprobado"
+        ],
+        [
+            "PU-006",
+            "Unitaria",
+            "Código OTP correcto y vigente",
+            "true",
+            "true",
+            "Aprobado"
+        ],
+        [
+            "PU-007",
+            "Unitaria",
+            "Código OTP incorrecto",
+            "false",
+            "false",
+            "Aprobado"
+        ],
+        [
+            "PU-008",
+            "Unitaria",
+            "Actualizar stock con cantidad válida",
+            "Guarda 15",
+            "15",
+            "Aprobado"
+        ],
+        [
+            "PU-009",
+            "Unitaria",
+            "Actualizar stock con cantidad cero",
+            "Guarda 0",
+            "0",
+            "Aprobado"
+        ],
+        [
+            "PU-010",
+            "Unitaria",
+            "Stock igual al mínimo",
+            "true",
+            "true",
+            "Aprobado"
+        ],
+        [
+            "PF-001",
+            "Funcional",
+            "Iniciar sesión con credenciales correctas",
+            "Accede al dashboard",
+            "Dashboard visible",
+            "Aprobado"
+        ],
+        [
+            "PF-002",
+            "Funcional",
+            "Iniciar sesión con credenciales incorrectas",
+            "Mensaje de error",
+            "Mensaje mostrado",
+            "Aprobado"
+        ],
+        [
+            "PF-003",
+            "Funcional",
+            "Iniciar sesión con campos vacíos",
+            "Mensajes de validación",
+            "Mensajes mostrados",
+            "Aprobado"
+        ],
+        [
+            "PF-004",
+            "Funcional",
+            "Verificar código OTP válido",
+            "Acceso al dashboard",
+            "Dashboard visible",
+            "Aprobado"
+        ],
+        [
+            "PF-005",
+            "Funcional",
+            "Recuperar contraseña",
+            "Mensaje de instrucciones",
+            "Mensaje mostrado",
+            "Aprobado"
+        ],
+        [
+            "PF-006",
+            "Funcional",
+            "Registrar sucursal",
+            "Aparece en el listado",
+            "Sucursal visible",
+            "Aprobado"
+        ],
+        [
+            "PF-007",
+            "Funcional",
+            "Registrar producto",
+            "Aparece en el catálogo",
+            "Producto visible",
+            "Aprobado"
+        ],
+        [
+            "PF-008",
+            "Funcional",
+            "Actualizar stock",
+            "Muestra 25 unid.",
+            "25 unid.",
+            "Aprobado"
+        ],
+        [
+            "PF-009",
+            "Funcional",
+            "Consultar inventario",
+            "Lista productos y cantidades",
+            "Listado visible",
+            "Aprobado"
+        ],
+        [
+            "PF-010",
+            "Funcional",
+            "Consultar movimientos",
+            "Muestra entradas y salidas",
+            "Listado visible",
+            "Aprobado"
+        ]
+    ]
+}

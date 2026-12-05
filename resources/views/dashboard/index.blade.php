@@ -53,7 +53,7 @@
     </div>
 
     <!-- Zona 2: Graficas -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
             <div class="flex items-center justify-between mb-5">
                 <h2 class="font-semibold text-[#1e293b]">Ventas últimos 7 días</h2>
@@ -61,6 +61,15 @@
             </div>
             <div class="h-56">
                 <canvas id="chart-ventas"></canvas>
+            </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="font-semibold text-[#1e293b]">Evolución mensual</h2>
+                <span class="text-xs text-slate-400">Últimos 6 meses</span>
+            </div>
+            <div class="h-56">
+                <canvas id="chart-mensual"></canvas>
             </div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
@@ -167,7 +176,7 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ asset('js/chart.umd.min.js') }}"></script>
 <script>
 (function(){
     Chart.defaults.font.family = 'Inter, sans-serif';
@@ -175,6 +184,15 @@
 
     var ventasDias = @json($ventasPorDia->map(fn ($v) => ['dia' => \Carbon\Carbon::parse($v->dia)->format('d/m'), 'total' => (float) $v->total]));
     var ventasSucu = @json($ventasPorSucursal->map(fn ($v) => ['nombre' => $v->sucursal->nombre, 'total' => (float) $v->total]));
+    var ventasMeses = @json($ventasPorMes->map(fn ($v) => ['mes' => $v->mes, 'total' => (float) $v->total]));
+
+    function degradadoAzul(ctx, area) {
+        if (!area) { return '#1e3a5f'; }
+        var g = ctx.createLinearGradient(0, area.bottom, 0, area.top);
+        g.addColorStop(0, '#16304f');
+        g.addColorStop(1, '#8fadce');
+        return g;
+    }
 
     new Chart(document.getElementById('chart-ventas'), {
         type: 'bar',
@@ -183,9 +201,34 @@
             datasets: [{
                 label: 'Ventas (S/)',
                 data: ventasDias.map(function (v) { return v.total; }),
-                backgroundColor: '#1e3a5f',
-                hoverBackgroundColor: '#2a4a75',
+                backgroundColor: function (c) { return degradadoAzul(c.chart.ctx, c.chart.chartArea); },
                 borderRadius: 6,
+                maxBarThickness: 34,
+            }],
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, ticks: { callback: function (v) { return 'S/' + v; } } },
+            },
+        },
+    });
+
+    new Chart(document.getElementById('chart-mensual'), {
+        type: 'line',
+        data: {
+            labels: ventasMeses.map(function (v) { return v.mes; }),
+            datasets: [{
+                label: 'Ventas (S/)',
+                data: ventasMeses.map(function (v) { return v.total; }),
+                borderColor: '#1e3a5f',
+                backgroundColor: 'rgba(30,58,95,.12)',
+                fill: true,
+                tension: .35,
+                pointBackgroundColor: '#16304f',
+                pointRadius: 4,
             }],
         },
         options: {
@@ -204,7 +247,7 @@
             labels: ventasSucu.map(function (v) { return v.nombre; }),
             datasets: [{
                 data: ventasSucu.map(function (v) { return v.total; }),
-                backgroundColor: ['#1e3a5f', '#334155', '#64748b'],
+                backgroundColor: ['#16304f', '#1e3a5f', '#3b6494', '#6b91bd', '#b3c9e0'],
                 borderWidth: 0,
             }],
         },

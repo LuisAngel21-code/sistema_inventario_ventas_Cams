@@ -1,0 +1,121 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1794629646037,640,01 GET /login,200,OK,Thread Group 1-1,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,634,0,38
+1794629646037,880,01 GET /login,200,OK,Thread Group 1-3,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,875,0,38
+1794629646037,1056,01 GET /login,200,OK,Thread Group 1-4,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,1053,0,38
+1794629646037,1238,01 GET /login,200,OK,Thread Group 1-5,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,1236,0,38
+1794629646037,1547,01 GET /login,200,OK,Thread Group 1-2,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,1542,0,38
+1794629646688,3598,02 POST /login,200,OK,Thread Group 1-1,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,1861,0,3
+1794629646688,1865,02 POST /login-0,302,Found,Thread Group 1-1,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,1861,0,3
+1794629648554,1732,02 POST /login-1,200,OK,Thread Group 1-1,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1730,0,1
+1794629646921,3646,02 POST /login,200,OK,Thread Group 1-3,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,1996,0,1
+1794629646921,1999,02 POST /login-0,302,Found,Thread Group 1-3,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,1996,0,1
+1794629648920,1647,02 POST /login-1,200,OK,Thread Group 1-3,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1645,0,1
+1794629647095,3830,02 POST /login,200,OK,Thread Group 1-4,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,2172,0,1
+1794629647095,2174,02 POST /login-0,302,Found,Thread Group 1-4,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,2172,0,1
+1794629649270,1655,02 POST /login-1,200,OK,Thread Group 1-4,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1652,0,1
+1794629647277,3987,02 POST /login,200,OK,Thread Group 1-5,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,2389,0,1
+1794629647277,2392,02 POST /login-0,302,Found,Thread Group 1-5,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,2389,0,1
+1794629649669,1595,02 POST /login-1,200,OK,Thread Group 1-5,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1591,0,1
+1794629647587,3972,02 POST /login,200,OK,Thread Group 1-2,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,2401,0,3
+1794629647587,2404,02 POST /login-0,302,Found,Thread Group 1-2,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,2401,0,3
+1794629649992,1567,02 POST /login-1,200,OK,Thread Group 1-2,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1565,0,0
+1794629650299,1582,03 GET /login (2FA),200,OK,Thread Group 1-1,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1579,0,0
+1794629650569,1638,03 GET /login (2FA),200,OK,Thread Group 1-3,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1634,0,1
+1794629650926,1667,03 GET /login (2FA),200,OK,Thread Group 1-4,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1665,0,0
+1794629651265,1643,03 GET /login (2FA),200,OK,Thread Group 1-5,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1641,0,1
+1794629651573,1687,03 GET /login (2FA),200,OK,Thread Group 1-2,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1684,0,1
+1794629651932,3470,04 POST /login/verificar,200,OK,Thread Group 1-1,text,true,,24819,1853,5,5,http://127.0.0.1:8000/ventas,1616,0,1
+1794629651932,1620,04 POST /login/verificar-0,302,Found,Thread Group 1-1,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,1616,0,1
+1794629653552,1850,04 POST /login/verificar-1,200,OK,Thread Group 1-1,text,true,,23319,849,5,5,http://127.0.0.1:8000/ventas,1847,0,1
+1794629652208,3544,04 POST /login/verificar,200,OK,Thread Group 1-3,text,true,,24819,1853,5,5,http://127.0.0.1:8000/ventas,1706,0,1
+1794629652208,1709,04 POST /login/verificar-0,302,Found,Thread Group 1-3,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,1706,0,1
+1794629653918,1834,04 POST /login/verificar-1,200,OK,Thread Group 1-3,text,true,,23319,849,5,5,http://127.0.0.1:8000/ventas,1831,0,0
+1794629652594,3435,04 POST /login/verificar,200,OK,Thread Group 1-4,text,true,,24819,1853,5,5,http://127.0.0.1:8000/ventas,1626,0,1
+1794629652594,1630,04 POST /login/verificar-0,302,Found,Thread Group 1-4,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,1626,0,1
+1794629654224,1805,04 POST /login/verificar-1,200,OK,Thread Group 1-4,text,true,,23319,849,5,5,http://127.0.0.1:8000/ventas,1802,0,1
+1794629652909,3501,04 POST /login/verificar,200,OK,Thread Group 1-5,text,true,,24819,1853,5,5,http://127.0.0.1:8000/ventas,1639,0,1
+1794629652909,1642,04 POST /login/verificar-0,302,Found,Thread Group 1-5,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,1639,0,1
+1794629654551,1859,04 POST /login/verificar-1,200,OK,Thread Group 1-5,text,true,,23319,849,5,5,http://127.0.0.1:8000/ventas,1854,0,1
+1794629653261,3513,04 POST /login/verificar,200,OK,Thread Group 1-2,text,true,,24819,1853,5,5,http://127.0.0.1:8000/ventas,1651,0,0
+1794629653261,1656,04 POST /login/verificar-0,302,Found,Thread Group 1-2,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,1651,0,0
+1794629654918,1856,04 POST /login/verificar-1,200,OK,Thread Group 1-2,text,true,,23319,849,5,5,http://127.0.0.1:8000/ventas,1853,0,0
+1794629655403,1844,05 GET /ventas/nueva,200,OK,Thread Group 1-1,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,1841,0,0
+1794629655752,1810,05 GET /ventas/nueva,200,OK,Thread Group 1-3,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,1806,0,1
+1794629656029,1857,05 GET /ventas/nueva,200,OK,Thread Group 1-4,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,1855,0,0
+1794629656411,1705,05 GET /ventas/nueva,200,OK,Thread Group 1-5,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,1702,0,1
+1794629656774,1667,05 GET /ventas/nueva,200,OK,Thread Group 1-2,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,1664,0,2
+1794629657248,3580,06 POST /ventas,200,OK,Thread Group 1-1,text,true,,25063,2009,5,5,http://127.0.0.1:8000/ventas,1603,0,1
+1794629657248,1606,06 POST /ventas-0,302,Found,Thread Group 1-1,text,true,,1500,1160,5,5,http://127.0.0.1:8000/ventas,1603,0,1
+1794629658854,1974,06 POST /ventas-1,200,OK,Thread Group 1-1,text,true,,23563,849,5,5,http://127.0.0.1:8000/ventas,1971,0,1
+1794629657562,3594,06 POST /ventas,200,OK,Thread Group 1-3,text,true,,25063,2009,5,5,http://127.0.0.1:8000/ventas,1761,0,1
+1794629657562,1765,06 POST /ventas-0,302,Found,Thread Group 1-3,text,true,,1500,1160,5,5,http://127.0.0.1:8000/ventas,1761,0,1
+1794629659327,1829,06 POST /ventas-1,200,OK,Thread Group 1-3,text,true,,23563,849,5,5,http://127.0.0.1:8000/ventas,1825,0,1
+1794629657887,3615,06 POST /ventas,200,OK,Thread Group 1-4,text,true,,25063,2009,5,5,http://127.0.0.1:8000/ventas,1965,0,1
+1794629657887,1969,06 POST /ventas-0,302,Found,Thread Group 1-4,text,true,,1500,1160,5,5,http://127.0.0.1:8000/ventas,1965,0,1
+1794629659857,1645,06 POST /ventas-1,200,OK,Thread Group 1-4,text,true,,23563,849,5,5,http://127.0.0.1:8000/ventas,1642,0,2
+1794629658117,3700,06 POST /ventas,200,OK,Thread Group 1-5,text,true,,25063,2009,5,5,http://127.0.0.1:8000/ventas,2050,0,1
+1794629658117,2054,06 POST /ventas-0,302,Found,Thread Group 1-5,text,true,,1500,1160,5,5,http://127.0.0.1:8000/ventas,2050,0,1
+1794629660171,1646,06 POST /ventas-1,200,OK,Thread Group 1-5,text,true,,23563,849,5,5,http://127.0.0.1:8000/ventas,1644,0,1
+1794629658442,3755,06 POST /ventas,200,OK,Thread Group 1-2,text,true,,25063,2009,5,5,http://127.0.0.1:8000/ventas,2078,0,0
+1794629658442,2081,06 POST /ventas-0,302,Found,Thread Group 1-2,text,true,,1500,1160,5,5,http://127.0.0.1:8000/ventas,2078,0,0
+1794629660523,1674,06 POST /ventas-1,200,OK,Thread Group 1-2,text,true,,23563,849,5,5,http://127.0.0.1:8000/ventas,1671,0,1
+1794629660829,1642,01 GET /login,200,OK,Thread Group 1-1,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,1640,0,1
+1794629661158,1553,01 GET /login,200,OK,Thread Group 1-3,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,1549,0,1
+1794629661502,1449,01 GET /login,200,OK,Thread Group 1-4,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,1447,0,1
+1794629661819,1458,01 GET /login,200,OK,Thread Group 1-5,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,1455,0,1
+1794629662198,1365,01 GET /login,200,OK,Thread Group 1-2,text,true,,23606,122,5,5,http://127.0.0.1:8000/login,1358,0,2
+1794629662473,3453,02 POST /login,200,OK,Thread Group 1-1,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,1517,0,1
+1794629662473,1521,02 POST /login-0,302,Found,Thread Group 1-1,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,1517,0,1
+1794629663995,1931,02 POST /login-1,200,OK,Thread Group 1-1,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1927,0,2
+1794629662713,3432,02 POST /login,200,OK,Thread Group 1-3,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,1728,0,1
+1794629662713,1732,02 POST /login-0,302,Found,Thread Group 1-3,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,1728,0,1
+1794629664446,1699,02 POST /login-1,200,OK,Thread Group 1-3,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1696,0,2
+1794629662954,3411,02 POST /login,200,OK,Thread Group 1-4,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,1868,0,2
+1794629662954,1876,02 POST /login-0,302,Found,Thread Group 1-4,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,1868,0,2
+1794629664831,1534,02 POST /login-1,200,OK,Thread Group 1-4,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1532,0,3
+1794629663280,3368,02 POST /login,200,OK,Thread Group 1-5,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,1989,0,3
+1794629663280,1993,02 POST /login-0,302,Found,Thread Group 1-5,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,1989,0,3
+1794629665274,1374,02 POST /login-1,200,OK,Thread Group 1-5,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1371,0,2
+1794629663566,3291,02 POST /login,200,OK,Thread Group 1-2,text,true,,35484,1872,5,5,http://127.0.0.1:8000/login,2051,0,3
+1794629663566,2057,02 POST /login-0,302,Found,Thread Group 1-2,text,true,,1495,1024,5,5,http://127.0.0.1:8000/login,2051,0,3
+1794629665624,1233,02 POST /login-1,200,OK,Thread Group 1-2,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1231,0,2
+1794629665927,1150,03 GET /login (2FA),200,OK,Thread Group 1-1,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1148,0,1
+1794629666146,1224,03 GET /login (2FA),200,OK,Thread Group 1-3,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1217,0,2
+1794629666366,1511,03 GET /login (2FA),200,OK,Thread Group 1-4,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1505,0,1
+1794629666650,1698,03 GET /login (2FA),200,OK,Thread Group 1-5,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1694,0,1
+1794629666858,1873,03 GET /login (2FA),200,OK,Thread Group 1-2,text,true,,33989,848,5,5,http://127.0.0.1:8000/login,1868,0,3
+1794629667078,4501,04 POST /login/verificar,200,OK,Thread Group 1-1,text,true,,24861,1853,5,5,http://127.0.0.1:8000/ventas,1950,0,1
+1794629667078,1954,04 POST /login/verificar-0,302,Found,Thread Group 1-1,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,1950,0,1
+1794629669033,2546,04 POST /login/verificar-1,200,OK,Thread Group 1-1,text,true,,23361,849,5,5,http://127.0.0.1:8000/ventas,2542,0,1
+1794629667375,4547,04 POST /login/verificar,200,OK,Thread Group 1-3,text,true,,24861,1853,5,5,http://127.0.0.1:8000/ventas,2354,0,5
+1794629667375,2359,04 POST /login/verificar-0,302,Found,Thread Group 1-3,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,2354,0,5
+1794629669735,2187,04 POST /login/verificar-1,200,OK,Thread Group 1-3,text,true,,23361,849,5,5,http://127.0.0.1:8000/ventas,2182,0,1
+1794629667882,4406,04 POST /login/verificar,200,OK,Thread Group 1-4,text,true,,24861,1853,5,5,http://127.0.0.1:8000/ventas,2308,0,3
+1794629667882,2312,04 POST /login/verificar-0,302,Found,Thread Group 1-4,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,2308,0,3
+1794629670195,2093,04 POST /login/verificar-1,200,OK,Thread Group 1-4,text,true,,23361,849,5,5,http://127.0.0.1:8000/ventas,2087,0,1
+1794629668351,4502,04 POST /login/verificar,200,OK,Thread Group 1-5,text,true,,24861,1853,5,5,http://127.0.0.1:8000/ventas,2287,0,2
+1794629668351,2291,04 POST /login/verificar-0,302,Found,Thread Group 1-5,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,2287,0,2
+1794629670643,2210,04 POST /login/verificar-1,200,OK,Thread Group 1-5,text,true,,23361,849,5,5,http://127.0.0.1:8000/ventas,2208,0,1
+1794629668737,4639,04 POST /login/verificar,200,OK,Thread Group 1-2,text,true,,24861,1853,5,5,http://127.0.0.1:8000/ventas,2271,0,6
+1794629668737,2283,04 POST /login/verificar-0,302,Found,Thread Group 1-2,text,true,,1500,1004,5,5,http://127.0.0.1:8000/login/verificar,2271,0,6
+1794629671021,2355,04 POST /login/verificar-1,200,OK,Thread Group 1-2,text,true,,23361,849,5,5,http://127.0.0.1:8000/ventas,2348,0,3
+1794629671583,2156,05 GET /ventas/nueva,200,OK,Thread Group 1-1,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,2152,0,2
+1794629671925,2260,05 GET /ventas/nueva,200,OK,Thread Group 1-3,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,2257,0,3
+1794629672290,2197,05 GET /ventas/nueva,200,OK,Thread Group 1-4,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,2194,0,2
+1794629672855,2017,05 GET /ventas/nueva,200,OK,Thread Group 1-5,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,2013,0,2
+1794629673378,1850,05 GET /ventas/nueva,200,OK,Thread Group 1-2,text,true,,9123,855,5,5,http://127.0.0.1:8000/ventas/nueva,1845,0,3
+1794629673740,3638,06 POST /ventas,200,OK,Thread Group 1-1,text,true,,25809,2009,5,5,http://127.0.0.1:8000/ventas,1833,0,4
+1794629673740,1836,06 POST /ventas-0,302,Found,Thread Group 1-1,text,true,,1500,1160,5,5,http://127.0.0.1:8000/ventas,1833,0,4
+1794629675576,1802,06 POST /ventas-1,200,OK,Thread Group 1-1,text,true,,24309,849,5,5,http://127.0.0.1:8000/ventas,1799,0,1
+1794629674186,3570,06 POST /ventas,200,OK,Thread Group 1-3,text,true,,25809,2009,4,4,http://127.0.0.1:8000/ventas,1811,0,2
+1794629674186,1815,06 POST /ventas-0,302,Found,Thread Group 1-3,text,true,,1500,1160,4,4,http://127.0.0.1:8000/ventas,1811,0,2
+1794629676001,1755,06 POST /ventas-1,200,OK,Thread Group 1-3,text,true,,24309,849,4,4,http://127.0.0.1:8000/ventas,1751,0,2
+1794629674488,3591,06 POST /ventas,200,OK,Thread Group 1-4,text,true,,25809,2009,3,3,http://127.0.0.1:8000/ventas,1829,0,2
+1794629674488,1833,06 POST /ventas-0,302,Found,Thread Group 1-4,text,true,,1500,1160,3,3,http://127.0.0.1:8000/ventas,1829,0,2
+1794629676321,1758,06 POST /ventas-1,200,OK,Thread Group 1-4,text,true,,24309,849,3,3,http://127.0.0.1:8000/ventas,1753,0,1
+1794629674875,3543,06 POST /ventas,200,OK,Thread Group 1-5,text,true,,25809,2009,2,2,http://127.0.0.1:8000/ventas,1788,0,3
+1794629674875,1791,06 POST /ventas-0,302,Found,Thread Group 1-5,text,true,,1500,1160,2,2,http://127.0.0.1:8000/ventas,1788,0,3
+1794629676666,1752,06 POST /ventas-1,200,OK,Thread Group 1-5,text,true,,24309,849,2,2,http://127.0.0.1:8000/ventas,1749,0,2
+1794629675229,3639,06 POST /ventas,200,OK,Thread Group 1-2,text,true,,25809,2009,1,1,http://127.0.0.1:8000/ventas,1777,0,3
+1794629675229,1779,06 POST /ventas-0,302,Found,Thread Group 1-2,text,true,,1500,1160,1,1,http://127.0.0.1:8000/ventas,1777,0,3
+1794629677009,1859,06 POST /ventas-1,200,OK,Thread Group 1-2,text,true,,24309,849,1,1,http://127.0.0.1:8000/ventas,1852,0,1

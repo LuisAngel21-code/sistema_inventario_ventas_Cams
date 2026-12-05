@@ -69,9 +69,35 @@ class AuthController extends Controller
         }
 
         $recordarSesion = $request->boolean('remember');
+
+        // HU-03: si el equipo ya es de confianza, no se vuelve a pedir el código.
+        $firma = $request->cookie('cams_equipo');
+        if ($usuario->two_factor_secret && $firma && hash_equals($this->firmaEquipo($usuario), $firma)) {
+            Auth::login($usuario, $recordarSesion);
+            $request->session()->regenerate();
+
+            return redirect($this->destino($usuario));
+        }
+
         session(['pending_2fa' => $usuario->id, 'remember_login' => $recordarSesion]);
 
         return redirect()->route('login');
+    }
+
+    // HU-03: firma que identifica un equipo de confianza para este usuario.
+    private function firmaEquipo(Usuario $usuario): string
+    {
+        return hash_hmac('sha256', $usuario->id.'|'.$usuario->two_factor_secret, config('app.key'));
+    }
+
+    private function destino(Usuario $usuario): string
+    {
+        return match ($usuario->rol) {
+            'administrador', 'jefe' => route('dashboard'),
+            'encargado_almacen'     => route('productos.index'),
+            'encargado_tienda'      => route('ventas.historial'),
+            default                 => route('dashboard'),
+        };
     }
 
     public function verificarCodigo(Request $request)
@@ -100,18 +126,19 @@ class AuthController extends Controller
             ])->onlyInput('codigo');
         }
 
-        Auth::login($usuario, session('remember_login', false));
+        $recordar = session('remember_login', false);
+        Auth::login($usuario, $recordar);
         $request->session()->regenerate();
         session()->forget(['pending_2fa', 'remember_login']);
 
-        $destino = match($usuario->rol) {
-            'administrador', 'jefe' => route('dashboard'),
-            'encargado_almacen'     => route('productos.index'),
-            'encargado_tienda'      => route('ventas.historial'),
-            default                 => route('dashboard'),
-        };
+        $respuesta = redirect($this->destino($usuario));
 
-        return redirect($destino);
+        // HU-03: al marcar "recordarme" el equipo queda de confianza por 30 dias.
+        if ($recordar) {
+            $respuesta->withCookie(cookie('cams_equipo', $this->firmaEquipo($usuario), 60 * 24 * 30));
+        }
+
+        return $respuesta;
     }
 
     // HU-02: muestra la pantalla para pedir la recuperación con el correo.

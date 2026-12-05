@@ -1,0 +1,115 @@
+{
+  "proyecto": "Sistema de inventario y ventas - Box Cams",
+  "equipo": "Luis Angel Bocanegra Cortez, Alexander Tomas Iman Giraldo, Jean Jack Lluen Cueto, Rayan Jhoel Nima Cisneros",
+  "flujo": "Inicio de sesión con OTP y registro de venta",
+  "lenguaje": "Java (Selenium WebDriver 4 + JUnit 5 + Maven) / Google Chrome",
+  "pruebas": [
+    {"id":"PF-01","titulo":"Login con credenciales correctas","esperado":"Accede al dashboard correspondiente a su rol."},
+    {"id":"PF-02","titulo":"Login con credenciales incorrectas","esperado":"Muestra mensaje de error y no permite el acceso."},
+    {"id":"PF-03","titulo":"Login con campos vacíos","esperado":"Muestra los mensajes de validación."},
+    {"id":"PF-04","titulo":"Código OTP válido","esperado":"Permite el acceso después del segundo factor."},
+    {"id":"PF-05","titulo":"Recuperación de contraseña","esperado":"Muestra el mensaje de instrucciones de recuperación."},
+    {"id":"PF-06","titulo":"Registro de sucursal","esperado":"La sucursal aparece en el listado."},
+    {"id":"PF-07","titulo":"Registro de producto","esperado":"El producto aparece en el catálogo."},
+    {"id":"PF-08","titulo":"Actualización de stock","esperado":"Se muestra la nueva cantidad disponible."},
+    {"id":"PF-09","titulo":"Consulta de inventario","esperado":"Lista los productos con su stock."},
+    {"id":"PF-10","titulo":"Consulta de movimientos","esperado":"Muestra las entradas y salidas registradas."},
+    {"id":"PF-11","titulo":"Registro de ingreso","esperado":"Incrementa el stock y registra el movimiento de entrada."},
+    {"id":"PF-12","titulo":"Registro de venta","esperado":"Muestra 'Venta registrada' y descuenta el stock."},
+    {"id":"PF-13","titulo":"Consulta de historial","esperado":"Lista las ventas con fecha, productos y monto."}
+  ],
+  "pasos": [
+    {"id":"PF-01","titulo":"Login con credenciales correctas","pasos":[
+      {"accion":"Abrir /login","dato":"URL del sistema"},
+      {"accion":"Ingresar usuario y contraseña","dato":"admin@cams.com / cams2026"},
+      {"accion":"Enviar el formulario","dato":"-"},
+      {"accion":"Verificar la pantalla del código OTP","dato":"6 campos visibles"}
+    ]},
+    {"id":"PF-02","titulo":"Login con credenciales incorrectas","pasos":[
+      {"accion":"Abrir /login","dato":"URL del sistema"},
+      {"accion":"Ingresar usuario válido y contraseña incorrecta","dato":"admin@cams.com / clave-mala"},
+      {"accion":"Enviar y verificar el mensaje de error","dato":"Mensaje de credenciales inválidas"}
+    ]},
+    {"id":"PF-03","titulo":"Login con campos vacíos","pasos":[
+      {"accion":"Abrir /login","dato":"URL del sistema"},
+      {"accion":"Enviar el formulario vacío","dato":"Campos vacíos"},
+      {"accion":"Verificar los mensajes de validación","dato":"Mensajes en pantalla"}
+    ]},
+    {"id":"PF-04","titulo":"Código OTP válido","pasos":[
+      {"accion":"Iniciar sesión con credenciales correctas","dato":"admin@cams.com / cams2026"},
+      {"accion":"Ingresar el código OTP de 6 dígitos","dato":"JBSWY3DPEHPK3PXP"},
+      {"accion":"Verificar el acceso al dashboard","dato":"Dashboard visible"}
+    ]},
+    {"id":"PF-05","titulo":"Recuperación de contraseña","pasos":[
+      {"accion":"Abrir /recuperar","dato":"URL del sistema"},
+      {"accion":"Ingresar el correo registrado","dato":"admin@cams.com"},
+      {"accion":"Enviar y verificar el mensaje","dato":"Mensaje de instrucciones"}
+    ]},
+    {"id":"PF-06","titulo":"Registro de sucursal","pasos":[
+      {"accion":"Iniciar sesión como administrador","dato":"admin@cams.com / cams2026"},
+      {"accion":"Abrir /sucursales/crear","dato":"URL del sistema"},
+      {"accion":"Completar nombre, dirección y teléfono","dato":"Sucursal Selenium / Av. Selenium 123 / 999888777"},
+      {"accion":"Guardar y verificar el listado","dato":"Sucursal visible"}
+    ]},
+    {"id":"PF-07","titulo":"Registro de producto","pasos":[
+      {"accion":"Iniciar sesión como almacén","dato":"almacen@cams.com / cams2026"},
+      {"accion":"Abrir /productos/crear","dato":"URL del sistema"},
+      {"accion":"Completar código, nombre, categoría, costo, precio y stock","dato":"Código único / Camas / 1000 / 1500 / 10"},
+      {"accion":"Guardar y verificar el catálogo","dato":"Producto visible"}
+    ]},
+    {"id":"PF-08","titulo":"Actualización de stock","pasos":[
+      {"accion":"Iniciar sesión como almacén","dato":"almacen@cams.com / cams2026"},
+      {"accion":"Abrir /productos","dato":"URL del sistema"},
+      {"accion":"Abrir el modal Actualizar stock","dato":"Producto seleccionado"},
+      {"accion":"Ingresar la cantidad y guardar","dato":"25"},
+      {"accion":"Verificar la nueva cantidad","dato":"25 unid."}
+    ]},
+    {"id":"PF-09","titulo":"Consulta de inventario","pasos":[
+      {"accion":"Iniciar sesión como almacén","dato":"almacen@cams.com / cams2026"},
+      {"accion":"Abrir /inventario","dato":"URL del sistema"},
+      {"accion":"Verificar productos y cantidades","dato":"Stock por sucursal"}
+    ]},
+    {"id":"PF-10","titulo":"Consulta de movimientos","pasos":[
+      {"accion":"Iniciar sesión","dato":"almacen@cams.com / cams2026"},
+      {"accion":"Abrir /inventario/movimientos","dato":"URL del sistema"},
+      {"accion":"Verificar la tabla de entradas y salidas","dato":"Movimientos registrados"}
+    ]},
+    {"id":"PF-11","titulo":"Registro de ingreso","pasos":[
+      {"accion":"Iniciar sesión como almacén","dato":"almacen@cams.com / cams2026"},
+      {"accion":"Abrir /inventario/ingreso","dato":"URL del sistema"},
+      {"accion":"Seleccionar producto y sucursal, cantidad y motivo","dato":"Cantidad 5 / Ingreso Selenium"},
+      {"accion":"Guardar y verificar el mensaje","dato":"Ingreso de mercadería registrado"}
+    ]},
+    {"id":"PF-12","titulo":"Registro de venta","pasos":[
+      {"accion":"Iniciar sesión como tienda","dato":"tienda@cams.com / cams2026"},
+      {"accion":"Abrir /ventas/nueva","dato":"URL del sistema"},
+      {"accion":"Elegir el producto con mayor stock e ingresar cantidad","dato":"Cantidad 1"},
+      {"accion":"Completar cliente y vendedor","dato":"Cliente Selenium / Vendedor Selenium"},
+      {"accion":"Registrar y verificar el mensaje","dato":"Venta registrada"}
+    ]},
+    {"id":"PF-13","titulo":"Consulta de historial","pasos":[
+      {"accion":"Iniciar sesión","dato":"tienda@cams.com / cams2026"},
+      {"accion":"Abrir /ventas","dato":"URL del sistema"},
+      {"accion":"Verificar fecha, productos y monto","dato":"Ventas registradas"}
+    ]}
+  ],
+  "scripts": [
+    {"archivo":"selenium/src/test/java/DemoSelenium/VentaTest.java","ruta":"https://github.com/LuisAngel21-code/sistema_inventario_ventas_Cams/blob/main/selenium/src/test/java/DemoSelenium/VentaTest.java"},
+    {"archivo":"selenium/src/test/java/DemoSelenium/BaseTest.java","ruta":"https://github.com/LuisAngel21-code/sistema_inventario_ventas_Cams/blob/main/selenium/src/test/java/DemoSelenium/BaseTest.java"}
+  ],
+  "evidencias": [
+    {"id":"PF-01","texto":"PEGAR EVIDENCIA PF-01 - Login correcto","ruta":"docs\\pruebas\\evidencias\\selenium\\LoginTest_acceso_credencialesCorrectas_debePedirCodigo.png"},
+    {"id":"PF-04","texto":"PEGAR EVIDENCIA PF-04 - OTP válido","ruta":"docs\\pruebas\\evidencias\\selenium\\CodigoTest_verificar_codigoValido_debePermitirAcceso.png"},
+    {"id":"PF-07","texto":"PEGAR EVIDENCIA PF-07 - Registro de producto","ruta":"docs\\pruebas\\evidencias\\selenium\\ProductoTest_registrar_producto_debeGuardarseYVerseEnCatalogo.png"},
+    {"id":"PF-08","texto":"PEGAR EVIDENCIA PF-08 - Actualización de stock","ruta":"docs\\pruebas\\evidencias\\selenium\\StockTest_actualizar_stock_debeMostrarNuevoValor.png"},
+    {"id":"PF-12","texto":"PEGAR EVIDENCIA PF-12 - Registro de venta","ruta":"docs\\pruebas\\evidencias\\selenium\\VentaTest_registrar_venta_debeGuardarse.png"}
+  ],
+  "resultados": [
+    {"esperado":"PF-01 - Accede al dashboard","obtenido":"Dashboard visible","estado":"Aprobado"},
+    {"esperado":"PF-04 - Acceso tras el OTP","obtenido":"Dashboard visible","estado":"Aprobado"},
+    {"esperado":"PF-07 - Producto en el catálogo","obtenido":"Producto visible","estado":"Aprobado"},
+    {"esperado":"PF-08 - Stock actualizado","obtenido":"25 unid.","estado":"Aprobado"},
+    {"esperado":"PF-12 - Venta registrada y stock descontado","obtenido":"Venta registrada","estado":"Aprobado"}
+  ],
+  "observaciones": "Se ejecutaron 13 pruebas funcionales y 1 de evidencias con Selenium WebDriver; todas aprobadas (14/14), sin errores. Chrome en modo headless."
+}

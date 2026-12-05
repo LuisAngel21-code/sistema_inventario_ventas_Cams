@@ -1,0 +1,40 @@
+{
+  "proyecto": "Sistema de inventario y ventas - Box Cams",
+  "equipo": "Luis Angel Bocanegra Cortez, Alexander Tomas Iman Giraldo, Jean Jack Lluen Cueto, Rayan Jhoel Nima Cisneros",
+  "flujo": "Inicio de sesión con OTP y registro de venta",
+  "lenguaje": "Java (Selenium WebDriver 4 + JUnit 5 + Maven) / Google Chrome",
+  "pruebas": [
+    {"id":"PF-01","objetivo":"Iniciar sesión con credenciales válidas","esperado":"Accede al dashboard correspondiente a su rol."},
+    {"id":"PF-02","objetivo":"Iniciar sesión con credenciales inválidas","esperado":"Muestra mensaje de error y no permite el acceso."},
+    {"id":"PF-03","objetivo":"Verificar el código OTP de 6 dígitos","esperado":"Permite el acceso después del segundo factor."},
+    {"id":"PF-04","objetivo":"Recuperar contraseña con correo registrado","esperado":"Muestra el mensaje de instrucciones de recuperación."},
+    {"id":"PF-05","objetivo":"Registrar una sucursal","esperado":"La sucursal aparece en el listado."},
+    {"id":"PF-06","objetivo":"Registrar un producto","esperado":"El producto aparece en el catálogo."},
+    {"id":"PF-07","objetivo":"Actualizar el stock de un producto","esperado":"Se muestra la nueva cantidad disponible."},
+    {"id":"PF-08","objetivo":"Consultar el inventario por sucursal","esperado":"Lista los productos con su stock."},
+    {"id":"PF-09","objetivo":"Registrar un ingreso de mercadería","esperado":"Incrementa el stock y registra el movimiento de entrada."},
+    {"id":"PF-10","objetivo":"Registrar una venta con stock disponible","esperado":"Muestra 'Venta registrada' y descuenta el stock."}
+  ],
+  "pasos": [
+    {"accion":"Abrir /login e ingresar usuario y contraseña","dato":"tienda@cams.com / cams2026"},
+    {"accion":"Ingresar el código OTP de 6 dígitos","dato":"Código calculado con el secreto JBSWY3DPEHPK3PXP"},
+    {"accion":"Abrir /ventas/nueva y seleccionar el producto con mayor stock","dato":"Producto con stock en la sucursal"},
+    {"accion":"Ingresar cantidad, cliente y vendedor","dato":"Cantidad 1 / Cliente Selenium / Vendedor Selenium"},
+    {"accion":"Registrar la venta y verificar el mensaje","dato":"Mensaje 'Venta registrada'"}
+  ],
+  "scripts": [
+    {"archivo":"selenium/src/test/java/DemoSelenium/VentaTest.java","ruta":"https://github.com/LuisAngel21-code/sistema_inventario_ventas_Cams/blob/main/selenium/src/test/java/DemoSelenium/VentaTest.java"},
+    {"archivo":"selenium/src/test/java/DemoSelenium/BaseTest.java","ruta":"https://github.com/LuisAngel21-code/sistema_inventario_ventas_Cams/blob/main/selenium/src/test/java/DemoSelenium/BaseTest.java"}
+  ],
+  "resultado": {
+    "esperado": "La venta se registra y el stock del producto disminuye.",
+    "obtenido": "Mensaje 'Venta registrada'; BUILD SUCCESS; 14 pruebas sin errores.",
+    "estado": "Aprobado"
+  },
+  "observaciones": "Se ejecutaron 13 pruebas funcionales y 1 de evidencias con Selenium WebDriver; todas aprobadas (14/14), sin errores. Chrome en modo headless.",
+  "imagenes": {
+    "codigo": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\codigo\\codigo_ventatest.png",
+    "ejecucion": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\codigo\\ejecucion_selenium.png",
+    "resultado": "C:\\Users\\luisa\\tienda-cams\\docs\\pruebas\\evidencias\\TC\\TC-28.png"
+  }
+}
